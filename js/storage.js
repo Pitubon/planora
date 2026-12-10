@@ -38,7 +38,7 @@ function addBook(book) {
     genre: book.genre || "",
     totalPages: Number(book.totalPages) || 0,
     currentPage: Number(book.currentPage) || 0,
-    status: book.status || "Want to Read", // "Want to Read", "Currently Reading", or "Completed"
+    status: book.status || "Want to Read",
     cover: book.cover || ""
   };
 
@@ -56,7 +56,7 @@ function updateBook(id, updatedFields) {
   books[index] = {
     ...books[index],
     ...updatedFields,
-    id: books[index].id // Preserve original ID
+    id: books[index].id
   };
 
   return saveBooks(books);
@@ -72,3 +72,13 @@ function deleteBook(id) {
   books.splice(index, 1);
   return saveBooks(books);
 }
+
+// Expose window.PlanoraStorage interface for app.js
+window.PlanoraStorage = {
+  books,
+  loadBooks,
+  saveBooks,
+  addBook,
+  updateBook,
+  deleteBook
+};
