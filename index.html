@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 
@@ -70,6 +70,20 @@
                         placeholder="Enter genre"
                         maxlength="60"
                     >
+                </div>
+
+                <div>
+                    <label for="bookCover">Book Cover (optional)</label>
+                    <input
+                        type="file"
+                        id="bookCover"
+                        accept=".jpg,.jpeg,.png,.webp,.gif,.svg,image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                        aria-describedby="coverHelp coverError"
+                    >
+                    <small id="coverHelp">Choose a JPG, PNG, WEBP, GIF, or SVG image. It is saved in this browser.</small>
+                    <p id="coverError" class="status-message error" role="alert" aria-live="polite"></p>
+                    <div id="coverPreview" class="cover-preview" aria-live="polite"></div>
+                    <button type="button" id="removeCover" class="secondary-button" hidden>Remove cover</button>
                 </div>
 
                 <div>

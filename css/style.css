@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     color-scheme: light;
     --page: #faf3e3;
     --surface: #fffdf5;
@@ -84,6 +84,31 @@ button:hover { background: #d9a98f; transform: translateY(-1px); }
 
 #bookList { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 .book-card { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.book-cover {
+    display: block;
+    width: 100%;
+    height: 240px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    object-fit: contain;
+    object-position: center;
+    background: var(--surface);
+}
+.book-cover-placeholder {
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+.book-cover-placeholder span:first-child { font-size: 2.5rem; }
+.book-cover-placeholder span:last-child { font-size: .8rem; letter-spacing: .12em; }
+.cover-preview { width: min(150px, 100%); margin: 12px 0; }
+.cover-preview .book-cover { height: 225px; margin-bottom: 0; }
+#coverHelp { display: block; margin-top: 6px; color: var(--muted); }
+#coverError { margin: 6px 0; }
+#removeCover { margin-bottom: 6px; }
 .book-card h3 { margin: 0 0 10px; color: var(--accent); overflow-wrap: anywhere; }
 .book-card p { margin: 5px 0; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
 .book-card progress { display: block; width: 100%; height: 10px; margin: 12px 0 6px; accent-color: var(--accent); }
