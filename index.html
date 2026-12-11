@@ -26,6 +26,28 @@
         <!-- INTRODUCTION -->
         <section>
             <h2>My Digital Bookshelf</h2>
+            <div id="dashboardStats" class="dashboard-stats" aria-label="Bookshelf statistics">
+                <article class="stat-card stat-total">
+                    <span class="stat-icon" aria-hidden="true">📚</span>
+                    <p class="stat-number" id="totalBooksStat">0</p>
+                    <p class="stat-label">Total Books</p>
+                </article>
+                <article class="stat-card stat-reading">
+                    <span class="stat-icon" aria-hidden="true">📖</span>
+                    <p class="stat-number" id="currentlyReadingStat">0</p>
+                    <p class="stat-label">Currently Reading</p>
+                </article>
+                <article class="stat-card stat-completed">
+                    <span class="stat-icon" aria-hidden="true">✓</span>
+                    <p class="stat-number" id="completedBooksStat">0</p>
+                    <p class="stat-label">Completed</p>
+                </article>
+                <article class="stat-card stat-pages">
+                    <span class="stat-icon" aria-hidden="true">✍</span>
+                    <p class="stat-number" id="totalPagesReadStat">0</p>
+                    <p class="stat-label">Total Pages Read</p>
+                </article>
+            </div>
             <p>Organise your books and track your reading journey.</p>
         </section>
 
@@ -87,7 +109,7 @@
                 </div>
 
                 <div>
-                    <label for="totalPages">Total Pages</label>
+                    <label for="totalPages">Total Pages (optional)</label>
                     <input
                         type="number"
                         id="totalPages"
@@ -95,7 +117,6 @@
                         min="1"
                         step="1"
                         max="100000"
-                        required
                     >
                 </div>
 

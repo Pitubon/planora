@@ -232,6 +232,7 @@
 
     function renderBooks() {
         books = loadBooks();
+        updateDashboardStats();
         const query = searchInput.value.trim().toLocaleLowerCase();
         const selectedStatus = statusFilter.value;
         const visibleBooks = books.filter((book) => {
@@ -256,12 +257,18 @@
             addText(card, "h3", book.title || "Untitled book");
             addText(card, "p", `Author: ${book.author || "Unknown"}`);
             if (book.genre) addText(card, "p", `Genre: ${book.genre}`);
-            addText(card, "p", `Pages: ${book.currentPage} / ${book.totalPages}`);
-            const progress = document.createElement("progress");
-            progress.max = Math.max(1, Number(book.totalPages) || 1);
-            progress.value = Math.min(Number(book.currentPage) || 0, progress.max);
-            progress.setAttribute("aria-label", `Reading progress for ${book.title}`);
-            card.append(progress);
+            const totalPages = Number(book.totalPages) || 0;
+            const currentPage = Number(book.currentPage) || 0;
+            if (totalPages > 0) {
+                addText(card, "p", `Pages: ${currentPage} / ${totalPages}`);
+                const progress = document.createElement("progress");
+                progress.max = totalPages;
+                progress.value = Math.min(currentPage, totalPages);
+                progress.setAttribute("aria-label", `Reading progress for ${book.title}`);
+                card.append(progress);
+            } else {
+                addText(card, "p", `Pages read: ${currentPage} (total pages not provided)`);
+            }
             addText(card, "p", book.status || "Want to Read", "book-status");
 
             const actions = document.createElement("div");
@@ -271,6 +278,20 @@
             card.append(actions);
             bookList.append(card);
         });
+    }
+
+    function updateDashboardStats() {
+        const totalBooks = books.length;
+        const currentlyReading = books.filter((book) =>
+            book.status === "Currently Reading" || book.status === "Reading"
+        ).length;
+        const completedBooks = books.filter((book) => book.status === "Completed").length;
+        const totalPagesRead = books.reduce((total, book) => total + (Number(book.currentPage) || 0), 0);
+
+        document.querySelector("#totalBooksStat").textContent = totalBooks;
+        document.querySelector("#currentlyReadingStat").textContent = currentlyReading;
+        document.querySelector("#completedBooksStat").textContent = completedBooks;
+        document.querySelector("#totalPagesReadStat").textContent = totalPagesRead;
     }
 
     function resetForm() {
@@ -305,7 +326,7 @@
         coverInput.value = "";
         coverError.textContent = "";
         updateCoverPreview();
-        document.querySelector("#totalPages").value = book.totalPages;
+        document.querySelector("#totalPages").value = book.totalPages || "";
         document.querySelector("#currentPage").value = book.currentPage;
         document.querySelector("#bookStatus").value = allowedStatuses.includes(book.status)
             ? book.status : "Want to Read";
@@ -372,9 +393,10 @@
             coverError.textContent = "Please wait for the cover preview to finish loading.";
             return;
         }
-        const totalPages = Number(document.querySelector("#totalPages").value);
+        const totalPagesInput = document.querySelector("#totalPages").value;
+        const totalPages = totalPagesInput === "" ? 0 : Number(totalPagesInput);
         const currentPage = Number(document.querySelector("#currentPage").value);
-        if (currentPage > totalPages) {
+        if (totalPages > 0 && currentPage > totalPages) {
             pageError.textContent = "Current page cannot be greater than total pages.";
             document.querySelector("#currentPage").focus();
             return;

@@ -5,7 +5,7 @@ Planora is a simple digital bookshelf made with HTML, CSS, and vanilla JavaScrip
 ## Features
 
 - Add, edit, and delete books
-- Record each book's title, author, genre, page count, reading progress, and status
+- Record each book's title, author, genre, optional total page count, reading progress, and status
 - Search books by title or author
 - Filter the bookshelf by reading status
 - Upload, preview, replace, or remove a book cover
@@ -19,7 +19,7 @@ You can also use any other local web server. Open the local address it provides,
 
 ## Using the bookshelf
 
-1. Fill in the book details. A cover image is optional.
+1. Fill in the book details. The total page count and cover image are optional.
 2. Choose **Save Book** to add the book to your shelf.
 3. Use the search field or status filter to find books.
 4. Choose a book's edit or delete control to manage it.
