@@ -4,7 +4,8 @@ const STORAGE_KEY = "planora_books";
 function loadBooks() {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+    const savedBooks = data ? JSON.parse(data) : [];
+    return Array.isArray(savedBooks) ? savedBooks : [];
   } catch (error) {
     console.error("Failed to load books from LocalStorage:", error);
     return [];
@@ -38,12 +39,14 @@ function addBook(book) {
     genre: book.genre || "",
     totalPages: Number(book.totalPages) || 0,
     currentPage: Number(book.currentPage) || 0,
-    status: book.status || "Want to Read",
+    status: book.status || "Want to Read", // "Want to Read", "Currently Reading", or "Completed"
     cover: book.cover || ""
   };
 
   books.push(newBook);
-  return saveBooks(books);
+  if (saveBooks(books)) return true;
+  books.pop();
+  return false;
 }
 
 // Update an existing book directly in the shared array and return true/false
@@ -53,27 +56,31 @@ function updateBook(id, updatedFields) {
     return false;
   }
 
+  const previousBook = books[index];
   books[index] = {
     ...books[index],
     ...updatedFields,
-    id: books[index].id
+    id: books[index].id // Preserve original ID
   };
 
-  return saveBooks(books);
+  if (saveBooks(books)) return true;
+  books[index] = previousBook;
+  return false;
 }
 
-// Delete a book directly from the shared array and return true/false
+// Delete a book directly from LocalStorage-backed books and return true/false
 function deleteBook(id) {
   const index = books.findIndex((book) => book.id === id);
   if (index === -1) {
     return false;
   }
 
-  books.splice(index, 1);
-  return saveBooks(books);
+  const [removedBook] = books.splice(index, 1);
+  if (saveBooks(books)) return true;
+  books.splice(index, 0, removedBook);
+  return false;
 }
 
-// Expose window.PlanoraStorage interface for app.js
 window.PlanoraStorage = {
   books,
   loadBooks,

@@ -1,0 +1,109 @@
+:root {
+    color-scheme: light;
+    --page: #faf3e3;
+    --surface: #fffdf5;
+    --card: #faf6ec;
+    --text: #615a50;
+    --muted: #82796c;
+    --accent: #9b7656;
+    --accent-hover: #795a40;
+    --border: #eee2cf;
+    --danger: #a64f4c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 34px 20px;
+    text-align: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 { margin: 0; color: var(--accent); font-size: clamp(2rem, 5vw, 2.7rem); }
+header p { margin: 4px 0 0; color: var(--muted); }
+
+main { width: min(1100px, 92%); margin: 32px auto; }
+
+section {
+    margin-bottom: 24px;
+    padding: 26px;
+    border: 1px solid rgba(238, 226, 207, .7);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 4px 18px rgba(80, 62, 39, .05);
+}
+
+section h2 { margin: 0 0 12px; color: var(--accent); }
+#bookForm, #bookControls { display: grid; gap: 16px; }
+#bookForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#bookControls { grid-template-columns: 2fr 1fr; margin: 20px 0; }
+#bookForm > div:not(.form-actions), #bookControls > div { display: flex; flex-direction: column; }
+
+label { margin-bottom: 6px; font-size: .9rem; font-weight: 600; }
+input, select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fffefa;
+    color: var(--text);
+    font: inherit;
+}
+input:focus, select:focus, button:focus-visible {
+    outline: 3px solid rgba(155, 118, 86, .22);
+    outline-offset: 2px;
+    border-color: var(--accent);
+}
+
+button {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #e8bfa8;
+    color: #514337;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color .15s ease, transform .15s ease;
+}
+button:hover { background: #d9a98f; transform: translateY(-1px); }
+.form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.secondary-button { background: #eee7d9; }
+.secondary-button:hover { background: #e1d6c2; }
+
+#bookList { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.book-card { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.book-card h3 { margin: 0 0 10px; color: var(--accent); overflow-wrap: anywhere; }
+.book-card p { margin: 5px 0; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.book-card progress { display: block; width: 100%; height: 10px; margin: 12px 0 6px; accent-color: var(--accent); }
+.book-card .book-status { color: var(--accent-hover); font-weight: 650; }
+.book-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.book-actions button { min-height: 38px; padding: 7px 12px; }
+.book-actions [data-action="delete"] { background: #d9a5a0; color: #fff; }
+.book-actions [data-action="delete"]:hover { background: #bd817b; }
+.empty-state { grid-column: 1 / -1; padding: 18px; color: var(--muted); text-align: center; }
+.status-message { margin: 12px 0; color: #54704e; }
+.status-message.error { color: var(--danger); }
+
+footer { margin-top: 40px; padding: 20px; background: #f5ebd5; color: var(--muted); text-align: center; font-size: .9rem; }
+
+@media (max-width: 650px) {
+    main { width: 94%; margin: 20px auto; }
+    section { padding: 20px; }
+    #bookForm, #bookControls { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

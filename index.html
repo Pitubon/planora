@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planora - My Digital Bookshelf</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Planora</h1>
+        <p>Your personal digital bookshelf</p>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section>
+            <h2>My Digital Bookshelf</h2>
+            <p>Organise your books and track your reading journey.</p>
+        </section>
+
+
+        <!-- ADD BOOK SECTION -->
+        <section id="addBookSection">
+
+            <h2>Add a Book</h2>
+
+            <form id="bookForm">
+
+                <!-- Hidden ID for editing -->
+                <input type="hidden" id="bookId">
+
+                <div>
+                    <label for="bookTitle">Book Title</label>
+                    <input
+                        type="text"
+                        id="bookTitle"
+                        placeholder="Enter book title"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="bookAuthor">Author</label>
+                    <input
+                        type="text"
+                        id="bookAuthor"
+                        placeholder="Enter author name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="bookGenre">Genre</label>
+                    <input
+                        type="text"
+                        id="bookGenre"
+                        placeholder="Enter genre"
+                        maxlength="60"
+                    >
+                </div>
+
+                <div>
+                    <label for="totalPages">Total Pages</label>
+                    <input
+                        type="number"
+                        id="totalPages"
+                        placeholder="Total pages"
+                        min="1"
+                        step="1"
+                        max="100000"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="currentPage">Current Page</label>
+                    <input
+                        type="number"
+                        id="currentPage"
+                        placeholder="Current page"
+                        min="0"
+                        step="1"
+                        max="100000"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="bookStatus">Reading Status</label>
+
+                    <select id="bookStatus" required>
+                        <option value="Want to Read">Want to Read</option>
+                        <option value="Currently Reading">Currently Reading</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Save Book</button>
+                    <button type="button" id="cancelEdit" class="secondary-button" hidden>Cancel edit</button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- BOOKSHELF SECTION -->
+        <section id="bookshelfSection">
+
+            <h2>My Books</h2>
+
+            <!-- SEARCH AND FILTER -->
+            <div id="bookControls">
+
+                <div>
+                    <label for="searchInput">Search Books</label>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by title or author..."
+                    >
+                </div>
+
+                <div>
+                    <label for="statusFilter">Filter by Status</label>
+
+                    <select id="statusFilter">
+                        <option value="All">All Books</option>
+                        <option value="Want to Read">Want to Read</option>
+                        <option value="Currently Reading">Currently Reading</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite" hidden></p>
+            <p id="pageError" class="status-message error" role="alert"></p>
+            <div id="bookList">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with love for readers. &copy; 2026 Planora</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
